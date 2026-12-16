@@ -149,6 +149,10 @@ a {
 }
  */
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   min-height: 100dvh;
   padding: var(--space-4);
@@ -164,6 +168,9 @@ body {
 
   display: grid;
   place-content: center;
+}
+body:has(.header__menu-btn[aria-expanded="true"]) {
+  overflow: hidden;
 }
 body:has(.header__menu-btn[aria-expanded="true"])::before {
   content: "";
