@@ -33,22 +33,27 @@ select {
   font: inherit;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
 :root {
   --_ff-primary: "Inter", sans-serif;
 
-  --_fs-3xs: 0.625rem; /* (10px - etiquetas muy pequeñas o badges) */
-  --_fs-2xs: 0.6875rem; /* (11px - ideal para mensajes de error y términos) */
-  --_fs-xs: 0.8125rem; /* (13px) */
-  --_fs-sm: 0.875rem; /*  (14px - textos secundarios) */
-  --_fs-base: 1rem; /*  (16px - texto del cuerpo) */
-  --_fs-lg: 1.125rem; /*  (18px) */
-  --_fs-xl: 1.25rem; /*  (20px - subtítulos) */
-  --_fs-2xl: 1.5rem; /*  (24px - títulos pequeños) */
-  --_fs-3xl: 1.875rem; /*  (30px) */
-  --_fs-4xl: 2.25rem; /*  (36px - títulos grandes) */
-  --_fs-5xl: 3rem; /* 48px - títulos hero / destacados */
-  --_fs-6xl: 3.5rem; /* 56px - título FAQs en desktop (o 3.75rem = 60px) */
-  --_fs-7xl: 4.5rem; /* 72px - display grande */
+  --_fs-3xs: 0.625rem; /* 10px */
+  --_fs-2xs: 0.6875rem; /* 11px */
+  --_fs-xs: 0.8125rem; /* 13px */
+  --_fs-sm: 0.875rem; /* 14px */
+  --_fs-base: 1rem; /* 16px - texto del cuerpo) */
+  --_fs-lg: 1.125rem; /* 18px */
+  --_fs-xl: 1.25rem; /* 20px */
+  --_fs-2xl: 1.5rem; /* 24px */
+  --_fs-3xl: 1.875rem; /* 30px */
+  --_fs-4xl: 2.25rem; /* 36px */
+  --_fs-5xl: 3rem; /* 48px */
+  --_fs-6xl: 3.5rem; /* 56px */
+  --_fs-7xl: 4.5rem; /* 72px */
 
   /* --_fw-light: 300; */
   --_fw-regular: 400;
@@ -69,6 +74,7 @@ select {
   --ff-body: var(--_ff-primary);
 
   --fs-body: var(--_fs-sm);
+  --fs-nav: var(--_fs-lg);
   --fs-title-sm: var(--_fs-xl);
   --fs-title-md: var(--_fs-2xl);
   --fs-title-lg: var(--_fs-4xl);
@@ -102,13 +108,13 @@ select {
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  --space-1: 0.25rem; /*  (4px) */
-  --space-2: 0.5rem; /*  (8px) */
-  --space-3: 0.75rem; /*  (12px) */
-  --space-4: 1rem; /*  (16px) — El tamaño base estándar */
-  --space-5: 1.25rem; /*  (20px) */
-  --space-6: 1.5rem; /*  (24px) */
-  --space-8: 2rem; /*  (32px) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* (16px) — El tamaño base estándar */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
   --space-10: 2.5rem; /* 40px */
   --space-12: 3rem; /* 48px */
   --space-16: 4rem; /* 64px */
@@ -145,7 +151,7 @@ select {
 
 body {
   min-height: 100dvh;
-  padding: var(--space-6);
+  padding: var(--space-4);
 
   font-family: var(--ff-body);
   font-size: var(--fs-body);
@@ -158,4 +164,77 @@ body {
 
   display: grid;
   place-content: center;
+}
+body:has(.header__menu-btn[aria-expanded="true"])::before {
+  content: "";
+  background-color: rgba(0, 0, 26, 0.5);
+
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  width: var(--space-10);
+}
+
+.header__menu-btn {
+  width: 40px;
+  aspect-ratio: 1;
+
+  border: var(--radius-none);
+  background-color: transparent;
+  cursor: pointer;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.header__menu-icon--close {
+  display: none;
+}
+.header__menu-btn[aria-expanded="true"] .header__menu-icon--close {
+  display: block;
+}
+.header__menu-btn[aria-expanded="true"] .header__menu-icon--open {
+  display: none;
+}
+
+.nav {
+  width: 60vw;
+  height: 100vh;
+  padding: var(--space-24) var(--space-6);
+
+  font-size: var(--fs-nav);
+  color: var(--fc-primary);
+
+  background-color: var(--bg-page);
+
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 5;
+}
+.header__menu-btn[aria-expanded="true"] ~ .nav {
+  display: block;
+}
+
+.nav__list {
+  list-style: none;
+}
+
+.nav__item {
+  margin-block: var(--space-6);
+}
+.nav__item:hover {
+  color: var(--fc-accent-secondary);
 }
