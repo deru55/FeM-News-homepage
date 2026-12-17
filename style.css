@@ -1,3 +1,5 @@
+/* !import fonts */
+
 *,
 *::before,
 *::after {
@@ -314,4 +316,47 @@ body:has(.header__menu-btn[aria-expanded="true"])::before {
 
 .new-article__title > a:hover {
   color: var(--fc-accent-secondary);
+}
+
+.articles__list {
+  list-style: none;
+  counter-reset: count;
+
+  display: grid;
+  gap: var(--space-8);
+}
+
+.articles__item {
+  counter-increment: count;
+}
+
+.article_card {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.article_card__image {
+  max-height: 250px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article_card__content::before {
+  content: counter(count, decimal-leading-zero);
+  font-size: var(--fs-title-md);
+  font-weight: var(--fw-default);
+  color: var(--fc-accent);
+}
+
+.article_card__title {
+  font-size: var(--fs-title-xs);
+  font-weight: var(--fw-heavy);
+  color: var(--fc-primary);
+}
+
+.article_card__title > a:hover {
+  color: var(--fc-accent);
 }
