@@ -205,7 +205,7 @@ body:has(.header__menu-btn[aria-expanded="true"])::before {
 }
 
 .header__logo {
-  width: var(--space-10);
+  width: var(--space-12);
 }
 
 .header__menu-btn {
@@ -362,23 +362,28 @@ body:has(.header__menu-btn[aria-expanded="true"])::before {
 
 .article_card {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  align-items: center;
+  grid-template-columns: 100px 1fr;
+  align-items: start;
   gap: var(--space-5);
 }
 
 .article_card__image {
-  max-height: 250px;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 3/4;
   object-fit: cover;
 }
 
+.article_card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
 .article_card__content::before {
   content: counter(count, decimal-leading-zero);
   font-size: var(--fs-title-md);
   font-weight: var(--fw-default);
   color: var(--fc-accent);
+  line-height: 1;
 }
 
 .article_card__title {
