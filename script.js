@@ -1,10 +1,16 @@
-const menuBtn = document.querySelector("[data-menu-btn]");
 const primaryNav = document.querySelector("[data-primary-nav]");
+const menuBtn = document.querySelector("[data-menu-btn]");
+const mainContent = document.querySelector(".main");
+
+const toggleMenu = (status) => {
+  menuBtn.setAttribute("aria-expanded", status);
+  mainContent.inert = status;
+};
 
 menuBtn.addEventListener("click", () => {
   const isMenuOpen = menuBtn.getAttribute("aria-expanded") === "true";
 
-  menuBtn.setAttribute("aria-expanded", String(!isMenuOpen));
+  toggleMenu(String(!isMenuOpen));
 });
 
 document.addEventListener("click", (e) => {
@@ -12,6 +18,6 @@ document.addEventListener("click", (e) => {
   const clickedOnMenuBtn = menuBtn.contains(e.target);
 
   if (!clickedInsideNav && !clickedOnMenuBtn) {
-    menuBtn.setAttribute("aria-expanded", "false");
+    toggleMenu(false);
   }
 });
